@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyAaRCzdNmZDv5kAW_APS9REM3VweagTVLQ",
+  apiKey: "AIzaSyAaRCzdNnZDv5kAW_APS9REM3VweagTVLQ",
   authDomain: "controle-parental-b86b7.firebaseapp.com",
   projectId: "controle-parental-b86b7",
   storageBucket: "controle-parental-b86b7.firebasestorage.app",
