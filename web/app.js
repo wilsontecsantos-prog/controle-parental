@@ -87,6 +87,9 @@ function setAuthenticated(authenticated) {
 }
 
 elements.login.addEventListener("click", () => elements.dialog.showModal());
+document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog")?.close());
+});
 elements.invite.addEventListener("click", () => {
   elements.inviteCode.classList.add("hidden");
   elements.inviteCode.textContent = "";

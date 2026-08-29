@@ -50,7 +50,7 @@
       <form id="loginForm" method="dialog">
         <div class="dialog-heading">
           <h2>Entrar</h2>
-          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button>
         </div>
         <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
         <label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
@@ -64,7 +64,7 @@
       <form id="inviteForm" method="dialog">
         <div class="dialog-heading">
           <h2>Vincular aparelho</h2>
-          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button>
         </div>
         <label>Nome do aparelho<input id="deviceName" type="text" maxlength="60" placeholder="Ex.: Celular do Pedro" required></label>
         <p class="muted">O convite expira em dez minutos e só pode ser usado uma vez.</p>
