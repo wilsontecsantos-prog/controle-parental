@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Família Segura</string>
+    <string name="app_description">Aplicativo identificado para compartilhar informações autorizadas do dispositivo com o responsável.</string>
+    <string name="status_not_authorized">Monitoramento desativado</string>
+    <string name="status_authorized">Monitoramento autorizado neste aparelho</string>
+    <string name="consent_label">Estou ciente e autorizo a leitura dos dados indicados abaixo.</string>
+    <string name="device_link">Vincular ao responsável</string>
+    <string name="invite_hint">Cole aqui o código do convite</string>
+    <string name="link_device">Vincular aparelho</string>
+    <string name="not_linked">Este aparelho ainda não está vinculado.</string>
+    <string name="linked_device">Aparelho vinculado com segurança.</string>
+    <string name="linking_device">Vinculando aparelho…</string>
+    <string name="invalid_invite">Informe um código de convite válido.</string>
+    <string name="link_failed">Não foi possível vincular. Confira se o convite ainda é válido.</string>
+    <string name="device_data">Dados deste aparelho</string>
+    <string name="battery_waiting">Bateria: verificando…</string>
+    <string name="battery_value">Bateria: %1$d%%</string>
+    <string name="location_waiting">Localização: não consultada</string>
+    <string name="location_loading">Localização: consultando…</string>
+    <string name="location_unavailable">Localização: indisponível no momento</string>
+    <string name="location_value">Localização: %1$.5f, %2$.5f</string>
+    <string name="location_permission_denied">Localização: permissão não concedida</string>
+    <string name="read_location">Autorizar e consultar localização</string>
+    <string name="consent_required">Marque a confirmação de consentimento antes de continuar.</string>
+    <string name="enable_location">Ative a localização do aparelho para continuar.</string>
+    <string name="privacy_notice">Bateria e localização são enviadas somente após vínculo seguro e enquanto o consentimento acima estiver marcado. O aplicativo permanece visível no aparelho.</string>
+</resources>

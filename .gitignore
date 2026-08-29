@@ -1,0 +1,8 @@
+.firebase/
+firebase-debug.log
+*.jks
+*.keystore
+google-services.json
+service-account*.json
+.firebaserc
+firebase/functions/node_modules/

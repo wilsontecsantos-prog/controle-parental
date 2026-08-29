@@ -1,0 +1,8 @@
+<resources>
+    <color name="green">#176B4A</color>
+    <color name="green_dark">#0D4D34</color>
+    <color name="background">#F4F7F3</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text_primary">#17211B</color>
+    <color name="text_secondary">#65736A</color>
+</resources>

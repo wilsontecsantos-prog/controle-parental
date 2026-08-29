@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Painel transparente de controle parental">
+    <title>Família Segura</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PAINEL DO RESPONSÁVEL</p>
+        <h1>Família Segura</h1>
+      </div>
+      <div class="actions">
+        <span id="modeBadge" class="badge">Modo demonstração</span>
+        <button id="inviteButton" class="hidden" type="button">Vincular aparelho</button>
+        <button id="loginButton" type="button">Entrar</button>
+        <button id="logoutButton" class="secondary hidden" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Resumo">
+        <article><strong id="deviceCount">0</strong><span>dispositivos</span></article>
+        <article><strong id="onlineCount">0</strong><span>online agora</span></article>
+        <article><strong id="alertCount">0</strong><span>alertas</span></article>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">DISPOSITIVOS AUTORIZADOS</p>
+          <h2>Meus filhos</h2>
+        </div>
+        <p id="lastUpdate" class="muted"></p>
+      </section>
+
+      <section id="deviceGrid" class="device-grid" aria-live="polite"></section>
+      <p id="emptyState" class="empty hidden">Nenhum dispositivo vinculado.</p>
+
+      <section class="privacy-note">
+        <h2>Privacidade em primeiro lugar</h2>
+        <p>O aplicativo do dispositivo monitorado deve permanecer visível e informar quais dados estão sendo compartilhados. Localização e uso do aparelho exigem permissões do Android.</p>
+      </section>
+    </main>
+
+    <dialog id="loginDialog">
+      <form id="loginForm" method="dialog">
+        <div class="dialog-heading">
+          <h2>Entrar</h2>
+          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+        </div>
+        <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button type="submit">Acessar painel</button>
+      </form>
+    </dialog>
+
+    <dialog id="inviteDialog">
+      <form id="inviteForm" method="dialog">
+        <div class="dialog-heading">
+          <h2>Vincular aparelho</h2>
+          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+        </div>
+        <label>Nome do aparelho<input id="deviceName" type="text" maxlength="60" placeholder="Ex.: Celular do Pedro" required></label>
+        <p class="muted">O convite expira em dez minutos e só pode ser usado uma vez.</p>
+        <output id="inviteCode" class="invite-code hidden" aria-live="polite"></output>
+        <p id="inviteError" class="error" role="alert"></p>
+        <button type="submit">Gerar convite</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

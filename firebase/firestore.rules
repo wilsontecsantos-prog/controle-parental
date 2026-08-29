@@ -1,0 +1,110 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isLinkedDevice(deviceId) {
+      return signedIn()
+        && request.auth.uid == deviceId
+        && resource.data.deviceAuthUid == request.auth.uid;
+    }
+
+    function deviceFieldsAreValid() {
+      return request.resource.data.battery is int
+        && request.resource.data.battery >= 0
+        && request.resource.data.battery <= 100
+        && request.resource.data.online is bool
+        && request.resource.data.usageMinutes is int
+        && request.resource.data.usageMinutes >= 0;
+    }
+
+    function isValidDeviceClaim(userId, deviceId) {
+      let inviteId = request.resource.data.inviteId;
+      let invite = getAfter(/databases/$(database)/documents/deviceInvites/$(inviteId));
+      return signedIn()
+        && request.auth.uid == deviceId
+        && request.resource.data.deviceAuthUid == request.auth.uid
+        && invite.data.responsibleUid == userId
+        && invite.data.claimed == true
+        && invite.data.claimedBy == request.auth.uid
+        && invite.data.expiresAt > request.time
+        && deviceFieldsAreValid();
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if isOwner(userId);
+      allow delete: if false;
+
+      match /devices/{deviceId} {
+        allow read: if isOwner(userId) || isLinkedDevice(deviceId);
+        allow create: if isOwner(userId) || isValidDeviceClaim(userId, deviceId);
+        allow delete: if isOwner(userId);
+        allow update: if isOwner(userId) || (
+          isLinkedDevice(deviceId)
+          && request.resource.data.deviceAuthUid == resource.data.deviceAuthUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'online', 'battery', 'locationLabel', 'usageMinutes', 'updatedAt'
+          ])
+          && deviceFieldsAreValid()
+        );
+
+        match /locations/{locationId} {
+          allow read, delete: if isOwner(userId);
+          allow create: if signedIn()
+            && request.auth.uid == deviceId
+            && get(/databases/$(database)/documents/users/$(userId)/devices/$(deviceId)).data.deviceAuthUid == request.auth.uid
+            && request.resource.data.keys().hasOnly(['latitude', 'longitude', 'capturedAt'])
+            && request.resource.data.latitude is number
+            && request.resource.data.latitude >= -90
+            && request.resource.data.latitude <= 90
+            && request.resource.data.longitude is number
+            && request.resource.data.longitude >= -180
+            && request.resource.data.longitude <= 180;
+          allow update: if false;
+        }
+      }
+    }
+
+    match /deviceInvites/{inviteId} {
+      allow create: if signedIn()
+        && request.resource.data.responsibleUid == request.auth.uid
+        && request.resource.data.deviceName is string
+        && request.resource.data.deviceName.size() >= 2
+        && request.resource.data.deviceName.size() <= 60
+        && request.resource.data.claimed == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(10, 'm')
+        && request.resource.data.keys().hasOnly([
+          'responsibleUid', 'deviceName', 'createdAt', 'expiresAt', 'claimed'
+        ]);
+      allow get: if signedIn() && (
+        resource.data.responsibleUid == request.auth.uid
+        || (resource.data.claimed == false && resource.data.expiresAt > request.time)
+      );
+      allow list: if false;
+      allow update: if signedIn()
+        && resource.data.claimed == false
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'claimed', 'claimedBy', 'claimedAt'
+        ])
+        && request.resource.data.claimed == true
+        && request.resource.data.claimedBy == request.auth.uid
+        && request.resource.data.claimedAt == request.time
+        && getAfter(/databases/$(database)/documents/users/$(resource.data.responsibleUid)/devices/$(request.auth.uid)).data.inviteId == inviteId;
+      allow delete: if signedIn() && resource.data.responsibleUid == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
