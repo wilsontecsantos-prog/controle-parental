@@ -17,6 +17,7 @@ const elements = {
   dialog: document.querySelector("#loginDialog"),
   form: document.querySelector("#loginForm"),
   error: document.querySelector("#loginError"),
+  resetPassword: document.querySelector("#resetPasswordButton"),
   inviteDialog: document.querySelector("#inviteDialog"),
   inviteForm: document.querySelector("#inviteForm"),
   inviteCode: document.querySelector("#inviteCode"),
@@ -136,6 +137,7 @@ async function startFirebase() {
   elements.form.addEventListener("submit", async (event) => {
     event.preventDefault();
     elements.error.textContent = "";
+    elements.error.classList.remove("success");
     try {
       await authModule.signInWithEmailAndPassword(
         auth,
@@ -144,8 +146,33 @@ async function startFirebase() {
       );
       elements.form.reset();
       elements.dialog.close();
-    } catch {
-      elements.error.textContent = "E-mail ou senha inválidos.";
+    } catch (error) {
+      const messages = {
+        "auth/invalid-credential": "E-mail ou senha inválidos.",
+        "auth/invalid-email": "Informe um endereço de e-mail válido.",
+        "auth/too-many-requests": "Muitas tentativas. Aguarde alguns minutos ou redefina a senha.",
+        "auth/network-request-failed": "Falha de conexão. Confira sua internet e tente novamente.",
+        "auth/unauthorized-domain": "Este endereço ainda não foi autorizado no Firebase."
+      };
+      elements.error.textContent = messages[error.code] ?? "Não foi possível entrar. Tente novamente.";
+    }
+  });
+
+  elements.resetPassword.addEventListener("click", async () => {
+    const email = document.querySelector("#email").value.trim();
+    elements.error.classList.remove("success");
+    if (!email) {
+      elements.error.textContent = "Informe seu e-mail para receber a recuperação de senha.";
+      return;
+    }
+    try {
+      await authModule.sendPasswordResetEmail(auth, email);
+      elements.error.textContent = "E-mail de recuperação enviado. Confira também a caixa de spam.";
+      elements.error.classList.add("success");
+    } catch (error) {
+      elements.error.textContent = error.code === "auth/too-many-requests"
+        ? "Muitas solicitações. Aguarde alguns minutos."
+        : "Não foi possível enviar a recuperação de senha.";
     }
   });
 

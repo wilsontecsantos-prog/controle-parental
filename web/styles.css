@@ -16,6 +16,8 @@ button, input { font: inherit; }
 button { border: 0; border-radius: 10px; padding: .72rem 1rem; color: white; background: var(--green); cursor: pointer; }
 button:hover { background: var(--green-dark); }
 .secondary { color: var(--green); background: #e5f2ea; }
+.text-button { padding: .35rem; color: var(--green); background: transparent; text-decoration: underline; }
+.text-button:hover { color: var(--green-dark); background: transparent; }
 .hidden { display: none !important; }
 
 .topbar, main { width: min(1100px, calc(100% - 2rem)); margin-inline: auto; }
@@ -59,6 +61,7 @@ label { display: grid; gap: .4rem; color: #46534b; font-size: .9rem; }
 input { width: 100%; border: 1px solid #bdc9c0; border-radius: 9px; padding: .75rem; }
 input:focus { outline: 3px solid #cbe8d7; border-color: var(--green); }
 .error { min-height: 1.2rem; margin: 0; color: #a22727; font-size: .86rem; }
+.error.success { color: var(--green); }
 .invite-code { padding: 1rem; border: 1px dashed var(--green); border-radius: 10px; background: #f0f8f3; color: var(--green-dark); font-family: ui-monospace, monospace; font-size: .9rem; overflow-wrap: anywhere; user-select: all; }
 
 @media (max-width: 600px) {
